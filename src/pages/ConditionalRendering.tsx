@@ -1,0 +1,37 @@
+import { useState } from "react";
+
+const ConditionalRendering = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+  };
+
+  return (
+    <div>
+      <h1>Conditional Rendering Example</h1>
+
+      {isLoggedIn ? (
+        <>
+          <h2>Welcome Gaurav</h2>
+          <button onClick={handleLogout}>
+            Logout
+          </button>
+        </>
+      ) : (
+        <>
+          <h2>Please Login</h2>
+          <button onClick={handleLogin}>
+            Login
+          </button>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default ConditionalRendering;
